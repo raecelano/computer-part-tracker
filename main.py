@@ -5,9 +5,16 @@
 import pandas as pd
 import numpy
 
-class Part(self, name, type, price, quantity):
-    # maybe we could make subclasses for each part? or would that be doing too much
-    print("hi")
+class Part:
+    def __init__(self, name, kind, price, quantity):
+        # maybe we could make subclasses for each part to account for different specs/attributes? or would that be doing too much
+        # for now i'll add the general attributes that can be applied to any part
+        self.name = name 
+        self.type = kind 
+        self.price = price
+        self.quantity = quantity 
+    
+
 
 class Searcher:
     print("hi")
