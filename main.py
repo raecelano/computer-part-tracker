@@ -15,7 +15,7 @@ class Searcher:
 
 print("Hi")
 
-# testing out pandas, delete this function later i guess
+# testing out pandas, we can reuse this logic for the print part list function
 # noticing that when i run it, there are so many cpus that it skips the middle. 
 # is there a way to show the full list to the user or would we have to split it up by other parameters (filtering by price, cores, etc) first
 # some cpus do not have a value for every parameter, should we just remove these for simplicity's sake?
@@ -28,9 +28,21 @@ def test_pandas():
     print(cpunames)
 test_pandas()
 
+def return_part_data():
+    '''
+    hello i am a docstring
+    '''
+    # get list of component types (cpu, gpu, ram, etc) and prompt user to select one
+    # return full list of part names under that specific component type
+    # prompt user to pick one part
+    # return full table of information for that specified part
+
 def buildapc():
+    '''
+    hello i am a docstring
+    '''
     print("hi")
-    #todo: make blank dictionary called pc to hold all the components (cpu, gpu, ram, etc) 
+    # todo: make blank dictionary called pc to hold all the components (cpu, gpu, ram, etc) 
     # prompt user to select one then print out the component's list
     # user selects which one they want, the name is added to the dictionary
     # iirc you can do nested dictionaries, so each component entry would have a dictionary with name and part-specific specs
