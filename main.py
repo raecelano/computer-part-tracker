@@ -5,9 +5,17 @@
 import pandas as pd
 import numpy
 
+class Part(self, name, type, price, quantity):
+    # maybe we could make subclasses for each part? or would that be doing too much
+    print("hi")
+
+class Searcher:
+    print("hi")
+
+
 print("Hi")
 
-# testing out pandas
+# testing out pandas, delete this function later i guess
 # noticing that when i run it, there are so many cpus that it skips the middle. 
 # is there a way to show the full list to the user or would we have to split it up by other parameters (filtering by price, cores, etc) first
 # some cpus do not have a value for every parameter, should we just remove these for simplicity's sake?
