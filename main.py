@@ -5,6 +5,63 @@
 import pandas as pd
 import numpy
 
+# list of pc parts (pretty names and file names)
+pc_parts = [
+            "Case Accessory",
+            "Case Fan",
+            "Case",
+            "CPU Cooler",
+            "CPU",
+            "External Hard Drive",
+            "Fan Controller",
+            "Headphones",
+            "Internal Hard Drive",
+            "Keyboard",
+            "Memory/RAM",
+            "Monitor",
+            "Motherboard",
+            "Mouse",
+            "Optical Drive",
+            "Operating System"
+            "Power Supply",
+            "Sound Card",
+            "Speakers",
+            "Thermal Paste",
+            "UPS",
+            "Video Card/GPU",
+            "Webcam",
+            "Wired Network Card",
+            "Wireless Network Card"
+            ]
+pc_parts_filename = [
+            "case-accessory",
+            "case-fan",
+            "case",
+            "cpu-cooler",
+            "cpu",
+            "External-Hard-Drive",
+            "Fan-Controller",
+            "Headphones",
+            "Internal-Hard-Drive",
+            "Keyboard",
+            "Memory",
+            "Monitor",
+            "Motherboard",
+            "Mouse",
+            "Optical-Drive",
+            "os"
+            "Power-Supply",
+            "Sound-Card",
+            "Speakers",
+            "Thermal-Paste",
+            "UPS",
+            "Video-Card",
+            "Webcam",
+            "Wired-Network-Card",
+            "Wireless-Network-Card"
+            ]
+    
+
 class Part:
     def __init__(self, name, kind, price, quantity):
         '''
@@ -58,61 +115,7 @@ def buildapc():
     # after user is done picking out part, prompt user to select another part
     # repeat (loop :D) until user selects "done"
     # print out dictionary, omitting blank entries
-    pc_parts = [
-                "Case Accessory",
-                "Case Fan",
-                "Case",
-                "CPU Cooler",
-                "CPU",
-                "External Hard Drive",
-                "Fan Controller",
-                "Headphones",
-                "Internal Hard Drive",
-                "Keyboard",
-                "Memory/RAM",
-                "Monitor",
-                "Motherboard",
-                "Mouse",
-                "Optical Drive",
-                "Operating System"
-                "Power Supply",
-                "Sound Card",
-                "Speakers",
-                "Thermal Paste",
-                "UPS",
-                "Video Card/GPU",
-                "Webcam",
-                "Wired Network Card",
-                "Wireless Network Card"
-                ]
-    pc_parts_filename = [
-                "case-accessory",
-                "case-fan",
-                "case",
-                "cpu-cooler",
-                "cpu",
-                "External-Hard-Drive",
-                "Fan-Controller",
-                "Headphones",
-                "Internal-Hard-Drive",
-                "Keyboard",
-                "Memory",
-                "Monitor",
-                "Motherboard",
-                "Mouse",
-                "Optical-Drive",
-                "os"
-                "Power-Supply",
-                "Sound-Card",
-                "Speakers",
-                "Thermal-Paste",
-                "UPS",
-                "Video-Card",
-                "Webcam",
-                "Wired-Network-Card",
-                "Wireless-Network-Card"
-                ]
-    
+
     my_pc = {
         "name": "",
         "price": 0,
@@ -147,8 +150,8 @@ def buildapc():
     print("let's start out by naming your pc build:\n")
     my_pc["name"] = input()
     print(f"next it's time to pick out parts for {my_pc["name"]}.")
-    input_message = "select the kind of part from the list below or press 0 to exit:\n"
-    # i need to add "or press 0 to exit" logic so ignore that part for now i guess
+    input_message = "select the kind of part from the list below or enter q to quit:\n"
+    # i need to add "or press q to quit" logic so ignore that part for now i guess
 
     # we gotta wrap some stuff in a loop here i think :v
     for index, item in enumerate(pc_parts):
@@ -168,16 +171,40 @@ def buildapc():
     selected_option_pretty = pc_parts[selected_index]
     selected_option = pc_parts_filename[selected_index]
 
-    print(f'\nYou picked: {selected_option_pretty}')
+
     # let user do some filtering on chosen part since the lists are way too long, then print out list of {selected_option}, place in list corresponds to place in dictionary if this has any help with shortening the switch case logic idk im bad at coding
     # right now i'm just going to output the full list
     
+    print(f"Please select a {selected_option_pretty} from the list below or enter q to quit.")
     partcsv = pd.read_csv(f"data/{selected_option}.csv")
     print(partcsv)
 
-    # have user select part via index with logic similar to above. add name of part to relevant key-pair, and append price value to price entry in dictionary.
+    part_selected_index = input() # add error handling for invalid numbers
+    part_selection = partcsv.loc[int(part_selected_index)]
+    part_selection_name = partcsv.loc[int(part_selected_index), "name"]
+    part_selection_price = partcsv.loc[int(part_selected_index), "price"]
+    print(part_selection)
+
+    print("Would you like to add this part to your list? (Y/N)")
+    # if yes then add to dictionary, if no then go back to part list
+    part_add_choice = input()
+
+    if part_add_choice == "Y" or "y":
+        print("yessss")
+        # add part name to relevant dictionary section, append price
+        my_pc[f"{selected_option}"] = str(part_selection_name)
+        my_pc["price"] += int(part_selection_price)
+        print(my_pc) # just to make sure everything is added properly, remove later
+    elif part_add_choice == "N" or "n":
+        print("nooooo")
+        # go back to part list
+    else:
+        print("Invalid option")
+        # ask user yes or no again
+
+    # ok then loop back to "select a part type or press q to quit" here i guess
+
     # right now pandas outputs first index with 0 so i'd need to do plus one somewhere but idk how pandas works ARGH
-    # loop back around to "select a part", rinse and repeat until user specifically exits loop with 0
     # once user exits, return dictionary (omitting any blank entries)
     # maybe write the dictionary to a csv file to show off? idk lol
 
