@@ -58,7 +58,8 @@ def buildapc():
     # after user is done picking out part, prompt user to select another part
     # repeat (loop :D) until user selects "done"
     # print out dictionary, omitting blank entries
-    pc_parts = ["Case Accessory",
+    pc_parts = [
+                "Case Accessory",
                 "Case Fan",
                 "Case",
                 "CPU Cooler",
@@ -72,8 +73,8 @@ def buildapc():
                 "Monitor",
                 "Motherboard",
                 "Mouse",
-                "Operating System"
                 "Optical Drive",
+                "Operating System"
                 "Power Supply",
                 "Sound Card",
                 "Speakers",
@@ -84,6 +85,34 @@ def buildapc():
                 "Wired Network Card",
                 "Wireless Network Card"
                 ]
+    pc_parts_filename = [
+                "case-accessory",
+                "case-fan",
+                "case",
+                "cpu-cooler",
+                "cpu",
+                "External-Hard-Drive",
+                "Fan-Controller",
+                "Headphones",
+                "Internal-Hard-Drive",
+                "Keyboard",
+                "Memory",
+                "Monitor",
+                "Motherboard",
+                "Mouse",
+                "Optical-Drive",
+                "os"
+                "Power-Supply",
+                "Sound-Card",
+                "Speakers",
+                "Thermal-Paste",
+                "UPS",
+                "Video-Card",
+                "Webcam",
+                "Wired-Network-Card",
+                "Wireless-Network-Card"
+                ]
+    
     my_pc = {
         "name": "",
         "price": 0,
@@ -101,8 +130,8 @@ def buildapc():
         "monitor": "",
         "motherboard": "",
         "mouse": "",
-        "os": "",
         "optical-drive": "",
+        "os": "",
         "power-supply": "",
         "sound-card": "",
         "speakers": "",
@@ -136,13 +165,14 @@ def buildapc():
             print(f"Invalid input. Please enter a number between 1 and {len(pc_parts)}.")
 
     selected_index = int(user_input_num) - 1
-    selected_option = pc_parts[selected_index]
+    selected_option_pretty = pc_parts[selected_index]
+    selected_option = pc_parts_filename[selected_index]
 
-    print(f'\nYou picked: {selected_option}')
+    print(f'\nYou picked: {selected_option_pretty}')
     # let user do some filtering on chosen part since the lists are way too long, then print out list of {selected_option}, place in list corresponds to place in dictionary if this has any help with shortening the switch case logic idk im bad at coding
     # right now i'm just going to output the full list
     
-    partcsv = pd.read_csv(f"data/{selected_option}.csv") # rn only works for parts where i didn't edit the name obv
+    partcsv = pd.read_csv(f"data/{selected_option}.csv")
     print(partcsv)
 
     # have user select part via index with logic similar to above. add name of part to relevant key-pair, and append price value to price entry in dictionary.
