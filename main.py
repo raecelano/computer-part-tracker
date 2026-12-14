@@ -7,6 +7,9 @@ import numpy
 
 class Part:
     def __init__(self, name, kind, price, quantity):
+        '''
+        hello i am a docstring
+        '''
         # maybe we could make subclasses for each part to account for different specs/attributes? or would that be doing too much
         # for now i'll add the general attributes that can be applied to any part
         self.name = name 
@@ -27,6 +30,9 @@ print("Hi")
 # is there a way to show the full list to the user or would we have to split it up by other parameters (filtering by price, cores, etc) first
 # some cpus do not have a value for every parameter, should we just remove these for simplicity's sake?
 def test_pandas():
+    '''
+    hello i am a docstring
+    '''
     print("i am returning the full dataset of cpus!")
     cpufull = pd.read_csv("data/cpu.csv")
     print(cpufull)
@@ -48,11 +54,44 @@ def buildapc():
     '''
     hello i am a docstring
     '''
-    print("hi")
     # todo: make blank dictionary called pc to hold all the components (cpu, gpu, ram, etc) 
     # prompt user to select one then print out the component's list
     # user selects which one they want, the name is added to the dictionary
     # iirc you can do nested dictionaries, so each component entry would have a dictionary with name and part-specific specs
     # after user is done picking out part, prompt user to select another part
-    # repeat until user selects "done"
+    # repeat (loop :D) until user selects "done"
     # print out list of component names/price/attributes/etc, probably all in separate functions
+    my_pc = {
+        "name": "",
+        "price": 0,
+        "case-accessory": "",
+        "case-fan": "",
+        "case": "",
+        "cpu-cooler": "",
+        "cpu": "",
+        "extertnal-hard-drive": "",
+        "fan-controller": "",
+        "headphones": "",
+        "internal-hard-drive": "",
+        "keyboard": "",
+        "memory": "",
+        "monitor": "",
+        "motherboard": "",
+        "mouse": "",
+        "optical-drive": "",
+        "os": "",
+        "power-supply": "",
+        "sound-card": "",
+        "speakers": "",
+        "thermal-paste": "",
+        "ups": "",
+        "video-card": "",
+        "webcam": "",
+        "wired-network-card": "",
+        "wireless-network-card": ""
+    }
+    print("welcome to the build a pc function!\n")
+    print("let's start out by naming your pc build")
+    my_pc["name"] = input()
+    print(my_pc["name"])
+
