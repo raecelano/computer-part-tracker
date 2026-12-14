@@ -61,6 +61,32 @@ def buildapc():
     # after user is done picking out part, prompt user to select another part
     # repeat (loop :D) until user selects "done"
     # print out list of component names/price/attributes/etc, probably all in separate functions
+    pc_parts = ["Case Accessory",
+                "Case Fan",
+                "Case",
+                "CPU Cooler",
+                "CPU",
+                "External Hard Drive",
+                "Fan Controller",
+                "Headphones",
+                "Internal Hard Drive",
+                "Keyboard",
+                "Memory/RAM",
+                "Monitor",
+                "Motherboard",
+                "Mouse",
+                "Operating System"
+                "Optical Drive",
+                "Power Supply",
+                "Sound Card",
+                "Speakers",
+                "Thermal Paste",
+                "UPS",
+                "Video Card/GPU",
+                "Webcam",
+                "Wired Network Card",
+                "Wireless Network Card"
+                ]
     my_pc = {
         "name": "",
         "price": 0,
@@ -90,8 +116,31 @@ def buildapc():
         "wired-network-card": "",
         "wireless-network-card": ""
     }
+    
     print("welcome to the build a pc function!\n")
-    print("let's start out by naming your pc build")
+    print("let's start out by naming your pc build:\n")
     my_pc["name"] = input()
-    print(my_pc["name"])
+    print(f"next it's time to pick out parts for {my_pc["name"]}.")
+    input_message = "select the kind of part from the list below:\n"
+    
+    # we gotta wrap some stuff in a loop here i think :v
+    for index, item in enumerate(pc_parts):
+        input_message += f'{index + 1}. {item}\n'
+    input_message += 'Your choice (enter number): '
+    user_input_num = ''
+    selected_option = None
 
+    valid_numbers = [str(i) for i in range(1, len(pc_parts) + 1)]
+
+    while user_input_num not in valid_numbers:
+        user_input_num = input(input_message)
+        if user_input_num not in valid_numbers:
+            print(f"Invalid input. Please enter a number between 1 and {len(pc_parts)}.")
+
+    selected_index = int(user_input_num) - 1
+    selected_option = pc_parts[selected_index]
+
+    print(f'\nYou picked: {selected_option}')
+
+# for testing
+buildapc()
