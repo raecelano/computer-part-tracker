@@ -100,6 +100,42 @@ def return_part_data():
     '''
     hello i am a docstring
     '''
+    input_message = "select the kind of part from the list below or enter q to quit:\n"
+    # i need to add "or press q to quit" logic so ignore that part for now i guess
+
+    # we gotta wrap some stuff in a loop here i think :v
+    for index, item in enumerate(pc_parts):
+        input_message += f'{index + 1}. {item}\n'
+    input_message += 'Your choice (enter number): '
+    user_input_num = ''
+    selected_option = None
+
+    valid_numbers = [str(i) for i in range(1, len(pc_parts) + 1)]
+
+    while user_input_num not in valid_numbers:
+        user_input_num = input(input_message)
+        if user_input_num not in valid_numbers:
+            print(f"Invalid input. Please enter a number between 1 and {len(pc_parts)}.")
+
+    selected_index = int(user_input_num) - 1
+    selected_option_pretty = pc_parts[selected_index]
+    selected_option = pc_parts_filename[selected_index]
+    
+
+    # let user do some filtering on chosen part since the lists are way too long, then print out list of {selected_option}, place in list corresponds to place in dictionary if this has any help with shortening the switch case logic idk im bad at coding
+    # right now i'm just going to output the full list
+    
+    print(f"Please select a {selected_option_pretty} from the list below or enter q to quit.")
+    partcsv = pd.read_csv(f"data/{selected_option}.csv")
+    print(partcsv)
+
+    part_selection_index = input() # add error handling for invalid numbers
+    part_selection = partcsv.loc[int(part_selection_index)]
+    part_selection_name = partcsv.loc[int(part_selection_index), "name"]
+    part_selection_price = partcsv.loc[int(part_selection_index), "price"]
+
+    return selected_option, partcsv, part_selection_name, part_selection_price
+
     # get list of component types (cpu, gpu, ram, etc) and prompt user to select one
     # return full list of part names under that specific component type
     # prompt user to pick one part
@@ -150,45 +186,12 @@ def buildapc():
     print("let's start out by naming your pc build:\n")
     my_pc["name"] = input()
     print(f"next it's time to pick out parts for {my_pc["name"]}.")
-    input_message = "select the kind of part from the list below or enter q to quit:\n"
-    # i need to add "or press q to quit" logic so ignore that part for now i guess
-
-    # we gotta wrap some stuff in a loop here i think :v
-    for index, item in enumerate(pc_parts):
-        input_message += f'{index + 1}. {item}\n'
-    input_message += 'Your choice (enter number): '
-    user_input_num = ''
-    selected_option = None
-
-    valid_numbers = [str(i) for i in range(1, len(pc_parts) + 1)]
-
-    while user_input_num not in valid_numbers:
-        user_input_num = input(input_message)
-        if user_input_num not in valid_numbers:
-            print(f"Invalid input. Please enter a number between 1 and {len(pc_parts)}.")
-
-    selected_index = int(user_input_num) - 1
-    selected_option_pretty = pc_parts[selected_index]
-    selected_option = pc_parts_filename[selected_index]
-
-
-    # let user do some filtering on chosen part since the lists are way too long, then print out list of {selected_option}, place in list corresponds to place in dictionary if this has any help with shortening the switch case logic idk im bad at coding
-    # right now i'm just going to output the full list
     
-    print(f"Please select a {selected_option_pretty} from the list below or enter q to quit.")
-    partcsv = pd.read_csv(f"data/{selected_option}.csv")
-    print(partcsv)
-
-    part_selected_index = input() # add error handling for invalid numbers
-    part_selection = partcsv.loc[int(part_selected_index)]
-    part_selection_name = partcsv.loc[int(part_selected_index), "name"]
-    part_selection_price = partcsv.loc[int(part_selected_index), "price"]
-    print(part_selection)
+    selected_option, partcsv, part_selection_name, part_selection_price = return_part_data()
 
     print("Would you like to add this part to your list? (Y/N)")
+    part_add_choice = input ()
     # if yes then add to dictionary, if no then go back to part list
-    part_add_choice = input()
-
     if part_add_choice == "Y" or "y":
         print("yessss")
         # add part name to relevant dictionary section, append price
