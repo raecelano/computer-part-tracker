@@ -137,7 +137,7 @@ def return_part_data():
 
     print (part_selection)
 
-    return selected_option, partcsv, part_selection, part_selection_name, part_selection_price
+    return selected_option, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price
 
     # get list of component types (cpu, gpu, ram, etc) and prompt user to select one
     # return full list of part names under that specific component type
@@ -190,8 +190,8 @@ def buildapc():
     my_pc["name"] = input()
     print(f"next it's time to pick out parts for {my_pc["name"]}.")
     
-    while True:
-        selected_option, partcsv, part_selection, part_selection_name, part_selection_price = return_part_data()
+    while True: 
+        selected_option, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price = return_part_data()
 
         print("Would you like to add this part to your list? (Y/N)")
         part_add_choice = input ()
