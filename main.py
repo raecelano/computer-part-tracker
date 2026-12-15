@@ -127,7 +127,7 @@ def return_part_data():
     # right now i'm just going to output the full list
     
     print(f"Please select a {selected_option_pretty} from the list below or enter q to quit.")
-    partcsv = pd.read_csv(f"data/{selected_option}.csv")
+    partcsv = pd.read_csv(f"data/{selected_option}.csv").fillna(100) # just making all NaN values 100
     print(partcsv)
 
     part_selection_index = input() # add error handling for invalid numbers
@@ -190,29 +190,30 @@ def buildapc():
     my_pc["name"] = input()
     print(f"next it's time to pick out parts for {my_pc["name"]}.")
     
-    selected_option, partcsv, part_selection, part_selection_name, part_selection_price = return_part_data()
+    while True:
+        selected_option, partcsv, part_selection, part_selection_name, part_selection_price = return_part_data()
 
-    print("Would you like to add this part to your list? (Y/N)")
-    part_add_choice = input ()
-    # if yes then add to dictionary, if no then go back to part list
-    if part_add_choice == "Y" or "y":
-        print("yessss")
-        # add part name to relevant dictionary section, append price
-        my_pc[f"{selected_option}"] = str(part_selection_name)
-        my_pc["price"] += int(part_selection_price)
-        print(my_pc) # just to make sure everything is added properly, remove later
-    elif part_add_choice == "N" or "n":
-        print("nooooo")
-        # go back to part list
-    else:
-        print("Invalid option")
-        # ask user yes or no again
+        print("Would you like to add this part to your list? (Y/N)")
+        part_add_choice = input ()
+        # if yes then add to dictionary, if no then go back to part list
+        if part_add_choice == "Y" or "y":
+            print("yessss")
+            # add part name to relevant dictionary section, append price
+            my_pc[f"{selected_option}"] = str(part_selection_name)
+            my_pc["price"] += int(part_selection_price)
+            print(my_pc) # just to make sure everything is added properly, remove later
+        elif part_add_choice == "N" or "n":
+            print("nooooo")
+            # go back to part list
+        else:
+            print("Invalid option")
+            # ask user yes or no again
 
-    # ok then loop back to "select a part type or press q to quit" here i guess
-
-    # right now pandas outputs first index with 0 so i'd need to do plus one somewhere but idk how pandas works ARGH
-    # once user exits, return dictionary (omitting any blank entries)
-    # maybe write the dictionary to a csv file to show off? idk lol
+        # ok then loop back to "select a part type or press q to quit" here i guess
+        
+        # print dictionary when done
+        print(my_pc)
+        # maybe write the dictionary to a csv file to show off? idk lol
 
 
 # actual main code
