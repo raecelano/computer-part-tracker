@@ -32,7 +32,7 @@ pc_parts = [
             "Webcam",
             "Wired Network Card",
             "Wireless Network Card"
-            ]
+]
 pc_parts_filename = [
             "case-accessory",
             "case-fan",
@@ -59,7 +59,7 @@ pc_parts_filename = [
             "Webcam",
             "Wired-Network-Card",
             "Wireless-Network-Card"
-            ]
+]
     
 
 class Part:
@@ -77,7 +77,7 @@ class Part:
 
 
 class Searcher:
-    print("hi")
+    print("hi i am the searcher class")
 
 
 # testing out pandas, we can reuse this logic for the print part list function
@@ -100,6 +100,7 @@ def return_part_data():
     '''
     hello i am a docstring
     '''
+    # todo: filters!!!!!!!!!!!!
     input_message = "select the kind of part from the list below or enter q to quit:\n"
     # i need to add "or press q to quit" logic so ignore that part for now i guess
 
@@ -134,7 +135,9 @@ def return_part_data():
     part_selection_name = partcsv.loc[int(part_selection_index), "name"]
     part_selection_price = partcsv.loc[int(part_selection_index), "price"]
 
-    return selected_option, partcsv, part_selection_name, part_selection_price
+    print (part_selection)
+
+    return selected_option, partcsv, part_selection, part_selection_name, part_selection_price
 
     # get list of component types (cpu, gpu, ram, etc) and prompt user to select one
     # return full list of part names under that specific component type
@@ -187,7 +190,7 @@ def buildapc():
     my_pc["name"] = input()
     print(f"next it's time to pick out parts for {my_pc["name"]}.")
     
-    selected_option, partcsv, part_selection_name, part_selection_price = return_part_data()
+    selected_option, partcsv, part_selection, part_selection_name, part_selection_price = return_part_data()
 
     print("Would you like to add this part to your list? (Y/N)")
     part_add_choice = input ()
@@ -211,5 +214,16 @@ def buildapc():
     # once user exits, return dictionary (omitting any blank entries)
     # maybe write the dictionary to a csv file to show off? idk lol
 
-# for testing
-buildapc()
+
+# actual main code
+print("Welcome to the Computer Part Tracker Program. What would you like to do?\n")
+print("1. Search for a part in the database\n2. Build my own PC\n3. Exit\n")
+choice = input()
+if choice == "1":
+    return_part_data()
+elif choice == "2":
+    buildapc()
+elif choice == "3":
+    print("goodbye")
+else:
+    print("invalid!")
