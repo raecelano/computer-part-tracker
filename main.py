@@ -4,6 +4,7 @@
 # libraries! :D
 import pandas as pd
 import numpy
+import matplotlib
 
 # list of pc parts (pretty names and file names)
 pc_parts = [
@@ -107,7 +108,7 @@ def return_part_data():
     # we gotta wrap some stuff in a loop here i think :v
     for index, item in enumerate(pc_parts):
         input_message += f'{index + 1}. {item}\n'
-    input_message += 'Your choice (enter number): '
+    input_message += 'Your choice (enter number or press q to quit):'
     user_input_num = ''
     selected_option = None
 
@@ -130,14 +131,22 @@ def return_part_data():
     partcsv = pd.read_csv(f"data/{selected_option}.csv").fillna(100) # just making all NaN values 100
     print(partcsv)
 
-    part_selection_index = input() # add error handling for invalid numbers
-    part_selection = partcsv.loc[int(part_selection_index)]
-    part_selection_name = partcsv.loc[int(part_selection_index), "name"]
-    part_selection_price = partcsv.loc[int(part_selection_index), "price"]
-
-    print (part_selection)
-
-    return selected_option, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price
+    while True:
+        try:
+            part_selection_index = int(input())
+            valid_index = [int(i) for i in range(0, len(partcsv.index))]
+            if part_selection_index in valid_index:
+                part_selection = partcsv.loc[int(part_selection_index)]
+                part_selection_name = partcsv.loc[int(part_selection_index), "name"]
+                part_selection_price = partcsv.loc[int(part_selection_index), "price"]
+                print (part_selection)
+                return selected_option, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price
+                break
+            else:
+                print("invalid, please try again!")
+        except ValueError:
+            print("This is not a number, please try again!")
+            
 
     # get list of component types (cpu, gpu, ram, etc) and prompt user to select one
     # return full list of part names under that specific component type
@@ -192,39 +201,43 @@ def buildapc():
     
     while True: 
         selected_option, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price = return_part_data()
-
-        print("Would you like to add this part to your list? (Y/N)")
-        part_add_choice = input ()
-        # if yes then add to dictionary, if no then go back to part list
-        if part_add_choice == "Y" or "y":
-            print("yessss")
-            # add part name to relevant dictionary section, append price
-            my_pc[f"{selected_option}"] = str(part_selection_name)
-            my_pc["price"] += int(part_selection_price)
-            print(my_pc) # just to make sure everything is added properly, remove later
-        elif part_add_choice == "N" or "n":
-            print("nooooo")
-            # go back to part list
-        else:
-            print("Invalid option")
-            # ask user yes or no again
+        while True: 
+            try: 
+                part_add_choice = input("Would you like to add this part to your list? (Y/N)\n")
+                # if yes then add to dictionary, if no then go back to part list
+                if part_add_choice == "y" or part_add_choice == "Y":
+                    print("yessss")
+                    # add part name to relevant dictionary section, append price
+                    my_pc[f"{selected_option}"] = str(part_selection_name)
+                    my_pc["price"] += int(part_selection_price)
+                    print(my_pc) # just to make sure everything is added properly, remove later
+                    break
+                elif part_add_choice == "n" or part_add_choice == "N":
+                    print("nooooo")
+                    break
+                else:
+                    print("Invalid option")
+            except ValueError:
+                print("invalid!")
 
         # ok then loop back to "select a part type or press q to quit" here i guess
         
         # print dictionary when done
-        print(my_pc)
+    print(my_pc)
         # maybe write the dictionary to a csv file to show off? idk lol
 
 
 # actual main code
-print("Welcome to the Computer Part Tracker Program. What would you like to do?\n")
-print("1. Search for a part in the database\n2. Build my own PC\n3. Exit\n")
-choice = input()
-if choice == "1":
-    return_part_data()
-elif choice == "2":
-    buildapc()
-elif choice == "3":
-    print("goodbye")
-else:
-    print("invalid!")
+while True:
+    print("Welcome to the Computer Part Tracker Program. What would you like to do?\n")
+    print("1. Search for a part in the database\n2. Build my own PC\n3. Exit\n")
+    choice = input()
+    if choice == "1":
+        return_part_data()
+    elif choice == "2":
+        buildapc()
+    elif choice == "3":
+        print("goodbye")
+        break
+    else:
+        print("invalid!")
