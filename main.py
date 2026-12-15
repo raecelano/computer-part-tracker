@@ -1,12 +1,23 @@
 # hello i dont know what im doing but thats okay!
 # we probably need a header here
 
+# Todo:
+# - both classes
+# - using one more external library (i used pandas)
+# - one more exception handling method (i used try/except) and two pytest cases
+# - __str__() and one more overload
+# - actual nice formatted docstrings/headers/comments
+# - __name__
+# - a built-in library
+# - filter()
+# - getattr()
+
 # libraries! :D
 import pandas as pd
 import numpy
 import matplotlib
 
-# list of pc parts (pretty names and file names)
+# list of pc parts (pretty names and file names) (is there a better way to store these?)
 pc_parts = [
             "Case Accessory",
             "Case Fan",
@@ -84,8 +95,6 @@ class Searcher:
 # testing out pandas, we can reuse this logic for the print part list function
 # noticing that when i run it, there are so many cpus that it skips the middle. 
 # is there a way to show the full list to the user or would we have to split it up by other parameters (filtering by price, cores, etc) first
-# some cpus do not have a value for every parameter, should we just remove these for simplicity's sake?
-# do we set a default price if the listed price is NaN this data kinda sucks but it was genuinely the only csv i could find
 def test_pandas():
     '''
     hello i am a docstring ignore this function thanks
@@ -101,11 +110,12 @@ def return_part_data():
     '''
     hello i am a docstring
     '''
-    # todo: filters!!!!!!!!!!!!
+    # Todo:
+    # - filtering parts by parameters
+    # - actually allowing user to exit by pressing q (i am stupid)
+    
     input_message = "select the kind of part from the list below or enter q to quit:\n"
-    # i need to add "or press q to quit" logic so ignore that part for now i guess
-
-    # we gotta wrap some stuff in a loop here i think :v
+   
     for index, item in enumerate(pc_parts):
         input_message += f'{index + 1}. {item}\n'
     input_message += 'Your choice (enter number or press q to quit):'
@@ -122,10 +132,6 @@ def return_part_data():
     selected_index = int(user_input_num) - 1
     selected_option_pretty = pc_parts[selected_index]
     selected_option = pc_parts_filename[selected_index]
-    
-
-    # let user do some filtering on chosen part since the lists are way too long, then print out list of {selected_option}, place in list corresponds to place in dictionary if this has any help with shortening the switch case logic idk im bad at coding
-    # right now i'm just going to output the full list
     
     print(f"Please select a {selected_option_pretty} from the list below or enter q to quit.")
     partcsv = pd.read_csv(f"data/{selected_option}.csv").fillna(100) # just making all NaN values 100
@@ -146,12 +152,7 @@ def return_part_data():
                 print("invalid, please try again!")
         except ValueError:
             print("This is not a number, please try again!")
-            
 
-    # get list of component types (cpu, gpu, ram, etc) and prompt user to select one
-    # return full list of part names under that specific component type
-    # prompt user to pick one part
-    # return full table of information for that specified part
 
 def buildapc():
     '''
@@ -164,6 +165,11 @@ def buildapc():
     # repeat (loop :D) until user selects "done"
     # print out dictionary, omitting blank entries
 
+    # Todo:
+    # - allow user to finish building their computer by pressing q
+    # - print out dictionary in a pretty way WITHOUT any blank entries if possible (so if a user doesn't add a mouse to their build the "mouse" key wont show up)
+    # - save dictionary as a csv somewhere
+    
     my_pc = {
         "name": "",
         "price": 0,
@@ -228,6 +234,7 @@ def buildapc():
 
 
 # actual main code
+# maybe add extra option called "view my built PCs?"
 while True:
     print("Welcome to the Computer Part Tracker Program. What would you like to do?\n")
     print("1. Search for a part in the database\n2. Build my own PC\n3. Exit\n")
