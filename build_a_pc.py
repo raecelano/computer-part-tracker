@@ -4,6 +4,7 @@
 
 import pandas as pd
 import return_part_data
+import classes
 
 def buildapc():
     '''
@@ -53,25 +54,31 @@ def buildapc():
     
     print("welcome to the build a pc function!\n")
     print("let's start out by naming your pc build:\n")
-    my_pc["name"] = input()
-    print(f"next it's time to pick out parts for {my_pc["name"]}.")
+    pc_name = input()
+    my_pc["name"] = pc_name
+    mypc = classes.Computer(pc_name, 0)
+    
+    print(f"next it's time to pick out parts for {pc_name}.")
     
     while True: 
-        selected_option, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price = return_part_data.return_part_data()
+        selected_option, selected_option_pretty, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price = return_part_data.return_part_data()
         while True: 
             try: 
                 print("Would you like to add this part to your list? (Y/N)\n")
                 part_add_choice = input()
                 # if yes then add to dictionary, if no then go back to part list
                 if part_add_choice == "y" or part_add_choice == "Y":
-                    print("yessss")
+                    print("The part has been added to your PC!")
                     # add part name to relevant dictionary section, append price
                     my_pc[f"{selected_option}"] = str(part_selection_name)
                     my_pc["price"] += int(part_selection_price)
                     print(my_pc) # just to make sure everything is added properly, remove later
+                    pcpart = classes.Part(part_selection_name, selected_option_pretty, part_selection_price)
+                    mypc.price += int(part_selection_price)
+                    print(f"New Price: {mypc.price}")
                     break
                 elif part_add_choice == "n" or part_add_choice == "N":
-                    print("nooooo")
+                    print("The part will not be added.")
                     break
                 else:
                     print("Invalid option")

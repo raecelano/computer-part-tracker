@@ -100,7 +100,7 @@ def return_part_data():
                 part_selection_name = partcsv.loc[int(part_selection_index), "name"]
                 part_selection_price = partcsv.loc[int(part_selection_index), "price"]
                 print (part_selection)
-                return selected_option, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price
+                return selected_option, selected_option_pretty, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price
                 break
             else:
                 print("invalid, please try again!")
