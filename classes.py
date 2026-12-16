@@ -11,5 +11,5 @@ class Part(Computer):
         self.kind = kind
         self.price = price
     def __str__(self):
-        return f"Added {self.name} to your PC."
+        return f"Added {self.name} to your PC. This is a {self.kind} that costs ${self.price}."
         
