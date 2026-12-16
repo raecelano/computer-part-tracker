@@ -1,6 +1,4 @@
-# Names: Kayla Celano, Maxwell Friedman
-# Date: 12/16/26
-# File Name: main.py
+
 
 # Todo:
 # - both classes
