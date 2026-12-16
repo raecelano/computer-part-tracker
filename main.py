@@ -1,7 +1,4 @@
-
-
 # Todo:
-# - both classes
 # - using one more external library (i used pandas)
 # - one more exception handling method (i used try/except) and two pytest cases
 # - __str__() and one more overload
