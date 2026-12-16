@@ -1,5 +1,6 @@
-# hello i dont know what im doing but thats okay!
-# we probably need a header here
+# Names: Kayla Celano, Maxwell Friedman
+# Date: 12/16/26
+# File Name: main.py
 
 # Todo:
 # - both classes
@@ -89,7 +90,9 @@ class Part:
 
 
 class Searcher:
-    print("hi i am the searcher class")
+    '''
+    hello i am a docstring
+    '''
 
 
 # testing out pandas, we can reuse this logic for the print part list function
@@ -108,7 +111,7 @@ def test_pandas():
 
 def return_part_data():
     '''
-    hello i am a docstring
+    This function prompts the user to navigate to a specific computer part, first by prompting them for the type of part and then by prompting them for the specific part of that type. Once the user selects a part, the function returns the information about it.
     '''
     # Todo:
     # - filtering parts by parameters
@@ -156,7 +159,7 @@ def return_part_data():
 
 def buildapc():
     '''
-    hello i am a docstring
+    This function allows the user to "build a PC" using the parts within the database. It uses the return_part_data() function above to allow the user to find parts they need. The user can save parts to their PC, stored as key-pairs in a dictionary. When the user is finished, the dictionary is written to an external CSV file.
     '''
     # make blank dictionary called pc to hold all the components (cpu, gpu, ram, etc) 
     # prompt user to select one then print out the component's list
@@ -237,14 +240,16 @@ def buildapc():
 # maybe add extra option called "view my built PCs?"
 while True:
     print("Welcome to the Computer Part Tracker Program. What would you like to do?\n")
-    print("1. Search for a part in the database\n2. Build my own PC\n3. Exit\n")
+    print("1. Search for a part in the database\n2. Build my own PC\n3. View my built PCs\n4. Exit\n")
     choice = input()
     if choice == "1":
         return_part_data()
     elif choice == "2":
         buildapc()
     elif choice == "3":
-        print("goodbye")
+        print("Viewing PCs:")
+    elif choice == "4":
+        print("Goodbye!")
         break
     else:
         print("invalid!")
