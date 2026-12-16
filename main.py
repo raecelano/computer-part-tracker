@@ -1,7 +1,7 @@
 # Todo:
 # - using one more external library (i used pandas)
 # - one more exception handling method (i used try/except) and two pytest cases
-# - __str__() and one more overload
+# - one more overload besides __str__
 # - actual nice formatted docstrings/headers/comments
 # - __name__
 # - a built-in library

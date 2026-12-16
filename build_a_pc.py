@@ -68,14 +68,13 @@ def buildapc():
                 part_add_choice = input()
                 # if yes then add to dictionary, if no then go back to part list
                 if part_add_choice == "y" or part_add_choice == "Y":
-                    print("The part has been added to your PC!")
                     # add part name to relevant dictionary section, append price
                     my_pc[f"{selected_option}"] = str(part_selection_name)
                     my_pc["price"] += int(part_selection_price)
                     print(my_pc) # just to make sure everything is added properly, remove later
                     pcpart = classes.Part(part_selection_name, selected_option_pretty, part_selection_price)
                     mypc.price += int(part_selection_price)
-                    print(f"New Price: {mypc.price}")
+                    print(pcpart)
                     break
                 elif part_add_choice == "n" or part_add_choice == "N":
                     print("The part will not be added.")
@@ -89,5 +88,6 @@ def buildapc():
         
         # print dictionary when done
     print(my_pc)
+    print(mypc)
         # maybe write the dictionary to a csv file to show off? idk lol
 
