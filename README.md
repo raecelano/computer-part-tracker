@@ -68,9 +68,9 @@ Data is read from the relevant .csv database file by the ``pandas`` library and 
 ### 1. Download the Repository
 #### By Cloning:
 Run this command in your terminal:
-    ```
+
     git clone https://github.com/raecelano/computer-part-tracker
-    ```
+    
 #### By Downloading the .zip File:
 1. Click on the green **Code** button at the top of this repository and select "Download ZIP". 
 2. Extract the downloaded .zip file using Windows Explorer (Windows), Finder (Mac), or another file browser of your choice.
