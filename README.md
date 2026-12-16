@@ -17,8 +17,9 @@ It allows users to "build" their own computers using the parts in the database, 
 2. ``Part``: Subclass of ``Computer``. Stores information about the user's selected parts, including their name, type, and price. Methods include ()
 
 ### Functions
-1. ``buildapc``: This function allows the user to "build a PC", stored as an instance of the ``Computer`` class, using the parts within the database. It uses the ``return_part_data()`` function above to allow the user to find parts they need. The user can save parts to their PC, stored both as key-pairs in a dictionary and as an instance of the ``Part`` class.
+1. ``buildapc``: This function allows the user to "build a PC", stored as an instance of the ``Computer`` class, using the parts within the database. It uses the ``return_part_data()`` function above to allow the user to find parts they need. The user can save parts to their PC, stored both as key-pairs in a dictionary and as an instance of the ``Part`` class. When the user is finished building their PC, the dictionary will be converted into a .csv file.
 2. ``return_part_data``: This function prompts the user to navigate to a specific computer part, first by prompting them for the type of part and then by prompting them for the specific part of that type. Once the user selects a part, the function returns the information about it.
+3. ``read_pc_data``: This function prompts the user to select a PC that they have previously created and returns the specs of the given PC.
 
 ### Libraries
 * ``pandas``: Used to process the database csv files.

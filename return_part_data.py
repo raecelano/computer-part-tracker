@@ -4,6 +4,7 @@
 
 import pandas as pd
 
+# List of pc parts
 pc_parts = [
             "Case Accessory",
             "Case Fan",
@@ -65,12 +66,10 @@ def return_part_data():
     '''
     # Todo:
     # - filtering parts by parameters
-    # - actually allowing user to exit by pressing q (i am stupid)
-    
 
     input_message = "select the kind of part from the list below or enter q to quit:\n"
 
-    for index, item in enumerate(pc_parts):
+    for index, item in enumerate(pc_parts):     # prints list of parts as a numbered list
         input_message += f'{index + 1}. {item}\n'
     input_message += 'Your choice (enter number or press q to quit):'
     user_input_num = ''
@@ -81,27 +80,27 @@ def return_part_data():
     while user_input_num not in valid_numbers:
         print(input_message)
         user_input_num = input()
-        if user_input_num == 'q' or user_input_num == 'Q':
+        if user_input_num == 'q' or user_input_num == 'Q': # Checks if user quits the program
             break
-        elif user_input_num not in valid_numbers:
+        elif user_input_num not in valid_numbers: # Checks if number input is valid
             print(f"Invalid input. Please enter a number between 1 and {len(pc_parts)}.")
         else:
-            selected_index = int(user_input_num) - 1
+            selected_index = int(user_input_num) - 1    # The selected number is matched with the PC part at that position in the pc_parts list
             selected_option_pretty = pc_parts[selected_index]
             selected_option = pc_parts_filename[selected_index]
             
             print(f"Please select a {selected_option_pretty} from the list below or enter q to quit.")
-            partcsv = pd.read_csv(f"data/{selected_option}.csv").fillna(100) # just making all NaN values 100
-            print(partcsv)
+            partcsv = pd.read_csv(f"data/{selected_option}.csv").fillna(100) # making all NaN values 100 to account for missing data
+            print(partcsv) # Displays the list of parts to the user
 
             while True:
                 try:
                     part_selection_index = input()
                     valid_index = [int(i) for i in range(0, len(partcsv.index))]
-                    if part_selection_index == 'q' or part_selection_index == 'Q':
+                    if part_selection_index == 'q' or part_selection_index == 'Q': # checks if user quits the dialogue
                         break
                     elif int(part_selection_index) in valid_index:
-                        part_selection = partcsv.loc[int(part_selection_index)]
+                        part_selection = partcsv.loc[int(part_selection_index)] # selects the correct part, and records its name and price
                         part_selection_name = partcsv.loc[int(part_selection_index), "name"]
                         part_selection_price = partcsv.loc[int(part_selection_index), "price"]
                         print (part_selection)
