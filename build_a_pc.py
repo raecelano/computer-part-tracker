@@ -60,8 +60,11 @@ def buildapc():
     
     print(f"next it's time to pick out parts for {pc_name}.")
     
-    while True: 
-        selected_option, selected_option_pretty, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price = return_part_data.return_part_data()
+    while True:
+        try:
+            selected_option, selected_option_pretty, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price = return_part_data.return_part_data()
+        except TypeError:
+            break
         while True: 
             try: 
                 print("Would you like to add this part to your list? (Y/N)\n")
@@ -89,5 +92,5 @@ def buildapc():
         # print dictionary when done
     print(my_pc)
     print(mypc)
-        # maybe write the dictionary to a csv file to show off? idk lol
+            # maybe write the dictionary to a csv file to show off? idk lol
 
