@@ -7,9 +7,10 @@ This project is a utility for users to analyze a database of computer parts. It 
 It allows users to "build" their own computers using the parts in the database, keeping track of price along the way. This helps users make better informed purchases on hardware that matches their specific use case.
 
 ## Dependencies
-* ``python`` version (?)
+* ``python`` version 3.14, 3.13, or 3.12.
 * ``pandas``
-* Jupyter notebook/Google Colab/etc
+* ``numpy``
+* Jupyter notebook, Google Colab, or any IDE that can run .ipynb files.
 
 ## Project Requirements (Part 1)
 ### Classes
@@ -23,6 +24,7 @@ It allows users to "build" their own computers using the parts in the database, 
 
 ### Libraries
 * ``pandas``: Used to process the database csv files.
+* ``numpy``:
 
 ### Exception Handling
 1. **Try/Except:**: Used to catch value errors in sections requiring user input.
