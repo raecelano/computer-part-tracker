@@ -77,19 +77,12 @@ def return_part_data():
 
     valid_numbers = [str(i) for i in range(1, len(pc_parts) + 1)]
 
-    if user_input_num == "q":
-        return
-
     while user_input_num not in valid_numbers:
         print(input_message)
         user_input_num = input()
-<<<<<<< HEAD
-        if user_input_num not in valid_numbers and user_input_num != "q":
-=======
         if user_input_num == 'q' or user_input_num == 'Q': # Checks if user quits the program
             break
         elif user_input_num not in valid_numbers: # Checks if number input is valid
->>>>>>> 701d4d4856d8f9d7912a85ae49d8d9df6a5e57bf
             print(f"Invalid input. Please enter a number between 1 and {len(pc_parts)}.")
         else:
             selected_index = int(user_input_num) - 1    # The selected number is matched with the PC part at that position in the pc_parts list
@@ -100,33 +93,6 @@ def return_part_data():
             partcsv = pd.read_csv(f"data/{selected_option}.csv").fillna(100) # making all NaN values 100 to account for missing data
             print(partcsv) # Displays the list of parts to the user
 
-<<<<<<< HEAD
-    selected_index = int(user_input_num) - 1
-    selected_option_pretty = pc_parts[selected_index]
-    selected_option = pc_parts_filename[selected_index]
-    
-    print(f"Please select a {selected_option_pretty} from the list below or enter q to quit.")
-    partcsv = pd.read_csv(f"data/{selected_option}.csv").fillna(100) # just making all NaN values 100
-    print(partcsv)
-
-    while True:
-        part_selection_index = input()
-        if part_selection_index == "q":
-            return
-        try:
-            part_selection_index = int(part_selection_index)
-            valid_index = [int(i) for i in range(0, len(partcsv.index))]
-            if part_selection_index in valid_index:
-                part_selection = partcsv.loc[int(part_selection_index)]
-                part_selection_name = partcsv.loc[int(part_selection_index), "name"]
-                part_selection_price = partcsv.loc[int(part_selection_index), "price"]
-                print (part_selection)
-                return selected_option, selected_option_pretty, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price
-            else:
-                print("Invalid, please try again!")
-        except ValueError:
-            print(f"Input is not a number, please try again!")
-=======
             while True:
                 try:
                     part_selection_index = input()
@@ -144,4 +110,3 @@ def return_part_data():
                         print("invalid, please try again!")
                 except ValueError:
                     print("This is not a number, please try again!")
->>>>>>> 701d4d4856d8f9d7912a85ae49d8d9df6a5e57bf
