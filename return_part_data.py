@@ -77,10 +77,13 @@ def return_part_data():
 
     valid_numbers = [str(i) for i in range(1, len(pc_parts) + 1)]
 
+    if user_input_num == "q":
+        return
+
     while user_input_num not in valid_numbers:
         print(input_message)
         user_input_num = input()
-        if user_input_num not in valid_numbers:
+        if user_input_num not in valid_numbers and user_input_num != "q":
             print(f"Invalid input. Please enter a number between 1 and {len(pc_parts)}.")
 
     selected_index = int(user_input_num) - 1
@@ -92,8 +95,11 @@ def return_part_data():
     print(partcsv)
 
     while True:
+        part_selection_index = input()
+        if part_selection_index == "q":
+            return
         try:
-            part_selection_index = int(input())
+            part_selection_index = int(part_selection_index)
             valid_index = [int(i) for i in range(0, len(partcsv.index))]
             if part_selection_index in valid_index:
                 part_selection = partcsv.loc[int(part_selection_index)]
@@ -101,8 +107,7 @@ def return_part_data():
                 part_selection_price = partcsv.loc[int(part_selection_index), "price"]
                 print (part_selection)
                 return selected_option, selected_option_pretty, partcsv, part_selection, part_selection_index, part_selection_name, part_selection_price
-                break
             else:
-                print("invalid, please try again!")
+                print("Invalid, please try again!")
         except ValueError:
-            print("This is not a number, please try again!")
+            print(f"Input is not a number, please try again!")
