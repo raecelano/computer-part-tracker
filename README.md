@@ -71,18 +71,23 @@ Data is read from the relevant .csv database file by the ``pandas`` library and 
 Run this command in your terminal:
 
     git clone https://github.com/raecelano/computer-part-tracker
+    cd computer-part-tracker
     
 #### By Downloading the .zip File:
 1. Click on the green **Code** button at the top of this repository and select "Download ZIP". 
 2. Extract the downloaded .zip file using Windows Explorer (Windows), Finder (Mac), or another file browser of your choice.
 
-### 2. Open ``main.ipynb``
+### 2. Install Dependencies
+Run this command in your terminal to install all required dependencies:
+    pip install pandas numpy
+
+### 3. Open ``main.ipynb``
 1. Open Jupyter Notebook, Google Colab, or another IDE of your choice.
 2. Click on ``File -> Open Folder``.
 3. Select the ``computer-part-tracker`` folder.
 4. Once the folder is opened, select ``main.ipynb``.
 
-### 3. Run the Notebook Cells
+### 4. Run the Notebook Cells
 Click on "Restart All and Run" in order to start the program.
 
 
