@@ -87,6 +87,7 @@ Click on "Restart All and Run" in order to start the program.
 
 
 ## Project Video
+<https://youtu.be/Uq4psP7bzgk>
 
 ## Credits
 ### Kayla Celano
